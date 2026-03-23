@@ -14,7 +14,7 @@ describe('Pruebas de la pagina TODO', () => {
     cy.get('[data-testid="todo-item-toggle"]').click()
     cy.get('.toggle').should('exist').click()
   })
-  
+
 it('Marcar tarea como completada', () => {
     cy.visit('https://todomvc.com/examples/react/dist/')
     cy.get('[data-testid="text-input"]').type("comprar cafe{enter}")
@@ -61,6 +61,5 @@ it('Filtrar tarea', () => {
   cy.get('.todo-list li', { timeout: 5000 }).should('have.length', 1)
   cy.get('.todo-list li').each($el => cy.wrap($el).should('not.have.class', 'completed'))
   cy.contains('All').click({ force: true })
- 
-    })
-    
+})
+  
